@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tree-evo-fight — Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Tree-evo-fight</h1>
+    <div class="badges">
+      <span id="badge-era" class="badge">era ?</span>
+      <span id="badge-gen" class="badge">gen ?</span>
+      <span id="badge-stag" class="badge">?</span>
+      <span id="badge-best" class="badge">best ?</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="goal-block">
+      <h2>Goal</h2>
+      <p id="goal-statement" class="goal-statement">loading…</p>
+      <div class="rubric" id="rubric"></div>
+    </section>
+
+    <section>
+      <h2>Score history</h2>
+      <svg id="chart" viewBox="0 0 400 120" preserveAspectRatio="none"></svg>
+    </section>
+
+    <section>
+      <h2>Top genomes (this era)</h2>
+      <ol id="top-list" class="genome-list"></ol>
+    </section>
+
+    <section>
+      <h2>Hall of Fame</h2>
+      <ol id="hall-list" class="genome-list"></ol>
+    </section>
+
+    <section>
+      <h2>Lessons</h2>
+      <ul id="lessons" class="lesson-list"></ul>
+    </section>
+
+    <section>
+      <h2>Live events</h2>
+      <ul id="event-feed" class="event-feed"></ul>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

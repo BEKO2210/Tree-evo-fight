@@ -1,0 +1,126 @@
+:root {
+  --bg: #0e1116;
+  --bg-card: #161b22;
+  --fg: #c9d1d9;
+  --fg-dim: #8b949e;
+  --accent: #58a6ff;
+  --accent-good: #3fb950;
+  --accent-warn: #d29922;
+  --accent-bad: #f85149;
+  --border: #30363d;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+header h1 { margin: 0; color: var(--accent); font-size: 1.2rem; letter-spacing: 0.5px; }
+.badges { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.badge {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  color: var(--fg-dim);
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+}
+@media (max-width: 800px) {
+  main { grid-template-columns: 1fr; }
+}
+
+section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+section h2 {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--fg-dim);
+}
+
+.goal-statement { margin: 0 0 0.6rem; font-size: 1rem; }
+.rubric {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--fg-dim);
+}
+.rubric span { background: rgba(88, 166, 255, 0.1); border-radius: 4px; padding: 0.1rem 0.4rem; }
+
+#chart {
+  width: 100%;
+  height: 120px;
+  background: rgba(255,255,255,0.02);
+  border-radius: 4px;
+}
+
+.genome-list, .lesson-list, .event-feed {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.genome {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.6rem;
+  background: rgba(255,255,255,0.02);
+}
+.genome .meta {
+  display: flex; gap: 0.6rem; font-size: 0.78rem; color: var(--fg-dim);
+}
+.genome .text {
+  white-space: pre-wrap;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  margin-top: 0.3rem;
+  max-height: 6.5em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.score { color: var(--accent-good); font-weight: 600; }
+.score-bad { color: var(--accent-bad); font-weight: 600; }
+.status-survived { color: var(--accent-good); }
+.status-eliminated { color: var(--accent-bad); }
+.status-pending { color: var(--accent-warn); }
+
+.lesson-list li {
+  padding: 0.4rem 0.6rem;
+  border-left: 3px solid var(--accent);
+  background: rgba(88, 166, 255, 0.05);
+  border-radius: 0 4px 4px 0;
+}
+
+.event-feed li {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  color: var(--fg-dim);
+  border-bottom: 1px dashed var(--border);
+  padding: 0.2rem 0;
+}
+.event-feed li .kind { color: var(--accent); margin-right: 0.4rem; }
